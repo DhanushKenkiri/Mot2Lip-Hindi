@@ -1,0 +1,71 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyc
+
+# Model weights and checkpoints
+*.pth
+*.pt
+*.ckpt
+*.pkl
+*.h5
+
+# Media files
+*.jpg
+*.mp4
+*.avi
+*.wav
+*.mkv
+*.gif
+*.webm
+*.mp3
+
+# Filelists
+filelists/*.txt
+filelists/hindi/
+evaluation/test_filelists/lr*.txt
+
+# Data directories
+data/**/*
+!data/README.md
+
+# Results and temp
+results/*.mp4
+results/*.avi
+temp/*
+!temp/README.md
+!results/README.md
+
+# Logs
+*.log
+logs/
+skipped_clips.log
+validation_report.txt
+
+# Environment
+.env
+.venv
+env/
+venv/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Other markdown files (exclude from push)
+MODEL_CARD.md
+requirements_hf.txt
+
+# Archives
+*.zip
+*.tar
+*.tar.gz
+*.rar
+

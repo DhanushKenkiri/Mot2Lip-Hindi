@@ -1,0 +1,48 @@
+# Hindi Lip-Sync Training Configuration
+# ======================================
+# This config file contains training hyperparameters for Hindi Wav2Lip.
+# Do NOT modify model architecture parameters here.
+
+# Dataset Configuration
+dataset:
+  data_root: "data/hindi/preprocessed"
+  train_filelist: "filelists/hindi/train.txt"
+  val_filelist: "filelists/hindi/val.txt"
+  
+# Training Hyperparameters
+training:
+  batch_size: 16              # Reduce to 8 for low VRAM
+  epochs: 200                 # Total training epochs
+  learning_rate: 0.0001       # Adam learning rate
+  checkpoint_interval: 5000   # Save checkpoint every N steps
+  eval_interval: 1000         # Evaluate every N steps
+
+# Hardware Configuration
+hardware:
+  num_gpus: 1                 # Number of GPUs
+  num_workers: 4              # DataLoader workers
+  pin_memory: true            # Pin memory for faster GPU transfer
+
+# Checkpoint Configuration
+checkpoints:
+  checkpoint_dir: "checkpoints/hindi"
+  resume_checkpoint: null     # Path to resume from (null = start fresh)
+  syncnet_checkpoint: null    # Path to SyncNet checkpoint
+
+# Logging
+logging:
+  log_dir: "logs/hindi"
+  tensorboard: true
+  wandb: false                # Set to true if using Weights & Biases
+  wandb_project: "hindi-lip-sync"
+
+# Colab/Kaggle Specific
+cloud:
+  # Set these when running on Colab/Kaggle
+  mount_drive: false
+  drive_checkpoint_dir: "/content/drive/MyDrive/hindi-lipsync/checkpoints"
+  
+# Notes:
+# - For Colab free tier: batch_size=8, num_workers=2
+# - For Kaggle: batch_size=16, num_workers=4
+# - For local GPU (8GB+): batch_size=16, num_workers=4
